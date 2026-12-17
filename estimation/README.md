@@ -11,7 +11,9 @@ Le périmètre géographique est limité aux quatre gouvernorats suivants :
 - Ben Arous ;
 - Manouba.
 
-La version finale de référence est `data_post_clean/grand_tunis_appartements_clean.csv`. Elle contient **3 180 annonces** pour l'analyse ; les annonces sans surface restent identifiées comme incomplètes pour la modélisation.
+La version finale de référence est `data_post_clean/grand_tunis_appartements_clean_harmonise.csv`. Elle contient **3 180 annonces** pour l'analyse ; les annonces sans surface restent identifiées comme incomplètes pour la modélisation.
+
+Cette version a été **ajoutée** à partir de `grand_tunis_appartements_clean.csv`, qui est conservé tel quel : seuls les noms de délégation équivalents y ont été regroupés (étape 11).
 
 ## Présentation des données, des sources et du sujet d’analyse
 
@@ -67,9 +69,11 @@ Cette chronologie explique la présence de trois fichiers dans `data regroupe/`,
 estimation/
 ├── data_initial/       # Historique filtré et nouvelles collectes brutes normalisées
 ├── data regroupe/      # Ancien + nouveau scraping regroupés par site
-├── data_post_clean/    # Bases unifiée, enrichie, finale et fiche de données
+├── data_post_clean/    # Bases unifiée, enrichie, finale, harmonisée et fiche de données
 ├── scraping/           # Codes de collecte par site
-├── cleaning/           # Scripts de dédoublonnage, enrichissement et nettoyage final
+├── analyse/            # Notebook d'analyse descriptive et de clustering, figures
+├── rapport/            # Rapport du livrable 1 (LaTeX pour Overleaf)
+├── cleaning/           # Scripts de dédoublonnage, enrichissement, nettoyage final et harmonisation
 └── README.md           # Documentation complète du projet
 ```
 
@@ -258,13 +262,34 @@ Le script `cleaning/finalize_cleaning.py` applique les règles finales suivantes
 
 Les lignes qui ne passent pas ces contrôles restent disponibles dans la base enrichie pour audit. Les annonces sans surface sont conservées dans la base finale pour l'analyse descriptive, mais sont exclues du jeu de données d'un modèle nécessitant cette variable.
 
+### 11. Harmonisation des libellés de délégation
+
+L'analyse descriptive a montré qu'une même zone apparaissait sous plusieurs noms selon le site ou la collecte (« La Soukra » et « La Soukra Ville », « L Aouina » et « El Aouina », « Menzah Vii » et « El Menzah 7 »…).
+
+Le script `cleaning/harmoniser_delegations.py` lit `grand_tunis_appartements_clean.csv` **sans le modifier** et écrit une nouvelle version, `grand_tunis_appartements_clean_harmonise.csv`, où ces libellés sont regroupés sous un seul nom.
+
+| Indicateur | Avant | Après |
+|---|---:|---:|
+| Annonces | 3 180 | 3 180 |
+| Libellés de délégation différents | 192 | 158 |
+| Annonces renommées | — | 520 |
+
+Seule la colonne `delegation` change ; les 20 autres colonnes sont identiques. Règles de prudence :
+
+- « Ariana Ville » et « Tunis Ville » restent distincts de « Ariana » et « Tunis », qui sont aussi des noms de gouvernorats : le suffixe « Ville » précise qu'il s'agit de la ville elle-même ;
+- les libellés dont l'équivalence n'est pas certaine (par exemple « Ennasr » et « Cité Ennasr 1 ») restent séparés.
+
+La liste complète des regroupements figure dans le script. Pour revenir en arrière, il suffit de supprimer le fichier harmonisé et d'utiliser à nouveau `grand_tunis_appartements_clean.csv`.
+
 ## Base finale
 
 Le fichier final est :
 
 ```text
-data_post_clean/grand_tunis_appartements_clean.csv
+data_post_clean/grand_tunis_appartements_clean_harmonise.csv
 ```
+
+Il reprend `grand_tunis_appartements_clean.csv`, conservé, avec les libellés de délégation harmonisés. Les contrôles ci-dessous sont identiques pour les deux fichiers.
 
 Contrôles de cette version :
 
@@ -278,6 +303,7 @@ Contrôles de cette version :
 | Prix au m² manquant | 118 |
 | Localisation manquante | 0 |
 | Chambres imputées présentes dans la version finale | 14 |
+| Libellés de délégation différents | 158 (192 avant harmonisation) |
 
 Répartition finale :
 
@@ -301,16 +327,17 @@ La description détaillée des 21 variables de la base finale et des règles de 
 data_post_clean/FICHE_DONNEES.md
 ```
 
-L'empreinte SHA-256 de la version finale est :
+Empreintes SHA-256 :
 
-```text
-E2C0AA3D2BFF04A81A85E0850A730FD62694BFDE989F37E2D3E76D6FFF063FF6
-```
+| Fichier | SHA-256 |
+|---|---|
+| `grand_tunis_appartements_clean_harmonise.csv` (référence) | `3DD4E24A0D84CED4CDCD4B184805D66CB4675ECAD4C817BE7565802BC94D1E0A` |
+| `grand_tunis_appartements_clean.csv` (version avant harmonisation, conservée) | `4B269A57D3BB8EDD7B1388BBD495E617491D8396423153552063493B800724E1` |
 
-Sous PowerShell, elle peut être vérifiée avec :
+Sous PowerShell, elles peuvent être vérifiées avec :
 
 ```powershell
-Get-FileHash .\data_post_clean\grand_tunis_appartements_clean.csv -Algorithm SHA256
+Get-FileHash .\data_post_clean\grand_tunis_appartements_clean_harmonise.csv -Algorithm SHA256
 ```
 
 ## Reproduire le pipeline
@@ -328,16 +355,19 @@ python .\cleaning\merge_same_source.py
 python .\cleaning\unify_cross_source.py
 python .\cleaning\enrich_missing_from_urls.py
 python .\cleaning\finalize_cleaning.py
+python .\cleaning\harmoniser_delegations.py
 ```
 
-La dernière commande produit la version finale `grand_tunis_appartements_clean.csv`, sans estimer les surfaces absentes.
+`finalize_cleaning.py` produit `grand_tunis_appartements_clean.csv`, sans estimer les surfaces absentes. `harmoniser_delegations.py` en dérive la version de référence `grand_tunis_appartements_clean_harmonise.csv`, sans modifier le fichier lu.
 
 ## Utilisation recommandée
 
 Pour le clustering, les graphiques et les analyses, utiliser uniquement :
 
 ```text
-data_post_clean/grand_tunis_appartements_clean.csv
+data_post_clean/grand_tunis_appartements_clean_harmonise.csv
 ```
+
+Le notebook `analyse/eda.ipynb` lit ce fichier. Les fichiers précédents (`grand_tunis_appartements_clean.csv` et les bases intermédiaires) sont conservés pour la traçabilité.
 
 Cette base contient uniquement les variables descriptives et analytiques. Les traces techniques de préparation sont conservées séparément dans les fichiers intermédiaires enrichis.
