@@ -2,8 +2,8 @@
 
 ## Version figée
 
-- Fichier de référence : `grand_tunis_appartements_clean_harmonise.csv`
-- Fichier d'origine, conservé sans modification : `grand_tunis_appartements_clean.csv` (même contenu, avant regroupement des noms de délégation)
+- Fichier de référence : `data_clean_2_harmonized.csv`
+- Fichier avant harmonisation : `data_clean_1.csv` (même contenu, avant regroupement des noms de délégation)
 - Date de figement : 17 décembre 2026
 - Granularité : une annonce immobilière dédoublonnée par ligne
 - Périmètre : appartements à vendre dans Tunis, Ariana, Ben Arous et Manouba
@@ -14,7 +14,7 @@
 Pour contrôler qu'une copie est identique :
 
 ```powershell
-Get-FileHash .\grand_tunis_appartements_clean_harmonise.csv -Algorithm SHA256
+Get-FileHash .\data_clean_2_harmonized.csv -Algorithm SHA256
 ```
 
 ## Qualité finale

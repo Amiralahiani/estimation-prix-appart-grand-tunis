@@ -11,10 +11,10 @@ from merge_same_source import normalize, row_quality
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT_DIR = ROOT / "data_post_clean"
+OUTPUT_DIR = ROOT / "data_unified"
 GROUPED_DIR = ROOT / "data regroupe"
 MENZILI_PATH = ROOT / "data_initial" / "menzili_vente_grand_tunis_complet_20261216.csv"
-OUTPUT_PATH = INPUT_DIR / "grand_tunis_appartements_unifie.csv"
+OUTPUT_PATH = OUTPUT_DIR / "grand_tunis_appartements_unifie_4_sites.csv"
 INPUTS = (
     GROUPED_DIR / "tayara_appartements_grand_tunis_regroupe.csv",
     GROUPED_DIR / "mubawab_appartements_grand_tunis_regroupe.csv",
@@ -60,6 +60,7 @@ def candidate_key(row: pd.Series) -> str | None:
 
 
 def main() -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     frames = [pd.read_csv(path) for path in INPUTS]
     data = pd.concat(frames, ignore_index=True, sort=False)
     before = len(data)

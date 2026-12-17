@@ -27,8 +27,8 @@ from scrapper_immobilier_tunisie import clean_rooms, clean_surface, get_session,
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT_PATH = ROOT / "data_post_clean" / "grand_tunis_appartements_unifie.csv"
-DEFAULT_OUTPUT = ROOT / "data_post_clean" / "grand_tunis_appartements_unifie_enrichi_urls.csv"
+INPUT_PATH = ROOT / "data_unified" / "grand_tunis_appartements_unifie_4_sites.csv"
+DEFAULT_OUTPUT = ROOT / "data_enriched" / "grand_tunis_appartements_unifie_enrichi_urls.csv"
 
 
 def fetch(session: requests.Session, url: str, retries: int = 2, timeout: int = 12):

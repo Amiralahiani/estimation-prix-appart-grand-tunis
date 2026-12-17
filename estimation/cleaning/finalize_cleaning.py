@@ -11,8 +11,8 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = ROOT / "data_post_clean" / "grand_tunis_appartements_unifie_enrichi_urls.csv"
-DEFAULT_OUTPUT = ROOT / "data_post_clean" / "grand_tunis_appartements_clean.csv"
+DEFAULT_INPUT = ROOT / "data_enriched" / "grand_tunis_appartements_unifie_enrichi_urls.csv"
+DEFAULT_OUTPUT = ROOT / "data_post_clean" / "data_clean_1.csv"
 TARGET_GOVERNORATES = {"Tunis", "Ariana", "Ben Arous", "Manouba"}
 FINAL_COLUMNS = [
     "source", "transaction", "titre", "nature_bien", "prix_tnd", "surface_m2",

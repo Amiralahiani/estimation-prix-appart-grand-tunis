@@ -8,8 +8,8 @@ import csv
 from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parents[1] / "data_post_clean"
-ENTREE = DOSSIER / "grand_tunis_appartements_clean.csv"
-SORTIE = DOSSIER / "grand_tunis_appartements_clean_harmonise.csv"
+ENTREE = DOSSIER / "data_clean_1.csv"
+SORTIE = DOSSIER / "data_clean_2_harmonized.csv"
 
 # nom unique retenu : variantes à remplacer
 GROUPES = {

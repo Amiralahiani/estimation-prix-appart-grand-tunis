@@ -11,9 +11,9 @@ Le périmètre géographique est limité aux quatre gouvernorats suivants :
 - Ben Arous ;
 - Manouba.
 
-La version finale de référence est `data_post_clean/grand_tunis_appartements_clean_harmonise.csv`. Elle contient **3 180 annonces** pour l'analyse ; les annonces sans surface restent identifiées comme incomplètes pour la modélisation.
+La version finale de référence est `estimation/data_post_clean/data_clean_2_harmonized.csv`. Elle contient **3 180 annonces** pour l'analyse ; les annonces sans surface restent identifiées comme incomplètes pour la modélisation.
 
-Cette version a été **ajoutée** à partir de `grand_tunis_appartements_clean.csv`, qui est conservé tel quel : seuls les noms de délégation équivalents y ont été regroupés (étape 11).
+Cette version est dérivée de `estimation/data_post_clean/data_clean_1.csv` : seuls les noms de délégation équivalents y ont été regroupés (étape 11).
 
 ## Présentation des données, des sources et du sujet d’analyse
 
@@ -21,7 +21,7 @@ Le sujet d’analyse est l’**estimation du prix des appartements à vendre dan
 
 Les annonces proviennent de quatre plateformes immobilières tunisiennes : **Tayara, Mubawab, Afariat et Menzili**. Après contrôle du périmètre, rapprochement des collectes, enrichissement et nettoyage, la base finale rassemble **3 180 annonces**. Ce volume, réparti entre quatre gouvernorats et quatre sources, est adapté aux analyses descriptives, aux visualisations, au clustering et à la modélisation d’estimation de prix.
 
-La description des variables, leur type, leur provenance et leur rôle dans l’analyse est disponible dans `data_post_clean/FICHE_DONNEES.md`.
+La description des variables, leur type, leur provenance et leur rôle dans l’analyse est disponible dans `estimation/data_post_clean/FICHE_DONNEES.md`.
 
 ## Chronologie de la construction de la base
 
@@ -61,20 +61,22 @@ Le rapprochement des données a suivi cet ordre précis :
 4. ajout de la nouvelle collecte Menzili ;
 5. dédoublonnage entre les quatre sites afin de créer une base unique.
 
-Cette chronologie explique la présence de trois fichiers dans `data regroupe/`, mais d'un seul fichier Menzili dans `data_initial/`.
+Cette chronologie explique la présence de trois fichiers dans `estimation/data regroupe/`, mais d'un seul fichier Menzili dans `estimation/data_initial/`.
 
 ## Organisation des dossiers
 
 ```text
-estimation/
-├── data_initial/       # Historique filtré et nouvelles collectes brutes normalisées
-├── data regroupe/      # Ancien + nouveau scraping regroupés par site
-├── data_post_clean/    # Bases unifiée, enrichie, finale, harmonisée et fiche de données
-├── scraping/           # Codes de collecte par site
-├── analyse/            # Notebook d'analyse descriptive et de clustering, figures
-├── rapport/            # Rapport du livrable 1 (LaTeX pour Overleaf)
-├── cleaning/           # Scripts de dédoublonnage, enrichissement, nettoyage final et harmonisation
-└── README.md           # Documentation complète du projet
+repository/
+├── README.md            # Documentation complète du projet
+└── estimation/
+    ├── data_initial/    # Historique filtré et nouvelles collectes brutes normalisées
+    ├── data regroupe/   # Ancien + nouveau scraping regroupés par site
+    ├── data_unified/    # Base regroupant les quatre sites, après dédoublonnage
+    ├── data_enriched/   # Base unifiée enrichie depuis les URLs
+    ├── data_post_clean/ # Bases clean 1 et clean 2 harmonisée, prêtes pour l'analyse
+    ├── scraping/        # Codes de collecte par site
+    ├── analyse/         # Notebook d'analyse descriptive et de clustering, figures
+    └── cleaning/        # Scripts de dédoublonnage, enrichissement, nettoyage final et harmonisation
 ```
 
 Les données brutes et intermédiaires ne sont pas écrasées par les étapes de nettoyage. Chaque étape produit une version explicitement nommée, ce qui permet l'audit du processus.
@@ -109,7 +111,7 @@ La collecte est effectuée site par site afin d'éviter de lancer plusieurs scra
 
 ### 2. Création des scrapers du nouveau scraping ciblé
 
-Les scripts de collecte se trouvent dans `scraping/` :
+Les scripts de collecte se trouvent dans `estimation/scraping/` :
 
 - `tayara.py` et `scrapper_immobilier_tunisie.py` pour Tayara ;
 - `mubawab.py` et `scrapper_immobilier_tunisie.py` pour Mubawab ;
@@ -164,7 +166,7 @@ Le scraper Menzili a donc été corrigé pour vérifier sur chaque fiche la tran
 
 ### 4. Nouveau scraping ciblé complet
 
-Les nouvelles collectes complètes ont produit les volumes suivants dans `data_initial/` :
+Les nouvelles collectes complètes ont produit les volumes suivants dans `estimation/data_initial/` :
 
 | Source | Fichier | Annonces après dédoublonnage de source |
 |---|---|---:|
@@ -185,13 +187,13 @@ Les trois exports historiques `*_vente_initial.csv` ont été réduits au même 
 | Mubawab | 1 339 | 239 |
 | Tayara | 1 158 | 310 |
 
-Les fichiers historiques filtrés restent dans `data_initial/` afin de conserver une trace de l'ancien scraping pertinent.
+Les fichiers historiques filtrés restent dans `estimation/data_initial/` afin de conserver une trace de l'ancien scraping pertinent.
 
 ### 6. Jumelage ancien et nouveau scraping par site
 
-Avant de mélanger les sites, l'ancien et le nouveau scraping de chaque site ont été rapprochés dans `data regroupe/`.
+Avant de mélanger les sites, l'ancien et le nouveau scraping de chaque site ont été rapprochés dans `estimation/data regroupe/`.
 
-Le script `cleaning/merge_same_source.py` retire les doublons selon :
+Le script `estimation/cleaning/merge_same_source.py` retire les doublons selon :
 
 1. URL identique ;
 2. à défaut, titre, prix, surface, chambres et localisation normalisés identiques ;
@@ -205,13 +207,13 @@ Le script `cleaning/merge_same_source.py` retire les doublons selon :
 
 Les fichiers créés sont :
 
-- `data regroupe/tayara_appartements_grand_tunis_regroupe.csv` ;
-- `data regroupe/mubawab_appartements_grand_tunis_regroupe.csv` ;
-- `data regroupe/afariat_appartements_grand_tunis_regroupe.csv`.
+- `estimation/data regroupe/tayara_appartements_grand_tunis_regroupe.csv` ;
+- `estimation/data regroupe/mubawab_appartements_grand_tunis_regroupe.csv` ;
+- `estimation/data regroupe/afariat_appartements_grand_tunis_regroupe.csv`.
 
 ### 7. Unification des sources et dédoublonnage inter-sites
 
-Les trois fichiers regroupés et la collecte Menzili ont ensuite été réunis avec `cleaning/unify_cross_source.py`.
+Les trois fichiers regroupés et la collecte Menzili ont ensuite été réunis avec `estimation/cleaning/unify_cross_source.py`.
 
 Le rapprochement inter-sites est volontairement prudent : une simple égalité de prix ou de surface ne suffit pas. Une annonce est considérée comme un doublon inter-site seulement si sa localisation, son prix, sa surface, son nombre de chambres et son titre sont fortement concordants.
 
@@ -222,13 +224,13 @@ Le rapprochement inter-sites est volontairement prudent : une simple égalité d
 | Doublons inter-sites retirés | 54 |
 | Base unifiée | 3 331 |
 
-La base obtenue est `data_post_clean/grand_tunis_appartements_unifie.csv`.
+La base obtenue est `estimation/data_unified/grand_tunis_appartements_unifie_4_sites.csv`.
 
 ### 8. Reconsultation des URLs incomplètes
 
 Dans la base unifiée, 223 surfaces et 175 nombres de chambres étaient absents. Ces champs se chevauchaient : **318 URLs uniques** devaient être reconsultées.
 
-Le script `cleaning/enrich_missing_from_urls.py` a rouvert chaque fiche source de manière séquentielle. Il ne complète une valeur que lorsqu'elle est explicitement présente dans la fiche consultée.
+Le script `estimation/cleaning/enrich_missing_from_urls.py` a rouvert chaque fiche source de manière séquentielle. Il ne complète une valeur que lorsqu'elle est explicitement présente dans la fiche consultée.
 
 | Résultat de la reconsultation | Volume |
 |---|---:|
@@ -239,7 +241,7 @@ Le script `cleaning/enrich_missing_from_urls.py` a rouvert chaque fiche source d
 | Surfaces encore absentes | 127 |
 | Chambres encore absentes | 14 |
 
-Cette étape est tracée dans `data_post_clean/grand_tunis_appartements_unifie_enrichi_urls.csv` grâce aux colonnes `surface_completee_depuis_url`, `chambres_completees_depuis_url`, `url_reconsultee` et `date_reconsultation_url`.
+Cette étape est tracée dans `estimation/data_enriched/grand_tunis_appartements_unifie_enrichi_urls.csv` grâce aux colonnes `surface_completee_depuis_url`, `chambres_completees_depuis_url`, `url_reconsultee` et `date_reconsultation_url`.
 
 ### 9. Conservation des surfaces encore absentes
 
@@ -247,7 +249,7 @@ Après la reconsultation des fiches, les surfaces qui ne sont pas présentes dan
 
 ### 10. Nettoyage final pour le modèle
 
-Le script `cleaning/finalize_cleaning.py` applique les règles finales suivantes :
+Le script `estimation/cleaning/finalize_cleaning.py` applique les règles finales suivantes :
 
 1. vérification du périmètre : vente, appartement et Grand Tunis ;
 2. dédoublonnage final par URL ;
@@ -266,7 +268,7 @@ Les lignes qui ne passent pas ces contrôles restent disponibles dans la base en
 
 L'analyse descriptive a montré qu'une même zone apparaissait sous plusieurs noms selon le site ou la collecte (« La Soukra » et « La Soukra Ville », « L Aouina » et « El Aouina », « Menzah Vii » et « El Menzah 7 », « Nouvelle Medina » et « Medina Jedida », qui est son nom en arabe…).
 
-Le script `cleaning/harmoniser_delegations.py` lit `grand_tunis_appartements_clean.csv` **sans le modifier** et écrit une nouvelle version, `grand_tunis_appartements_clean_harmonise.csv`, où ces libellés sont regroupés sous un seul nom.
+Le script `estimation/cleaning/harmoniser_delegations.py` lit `data_clean_1.csv` **sans le modifier** et écrit une nouvelle version, `data_clean_2_harmonized.csv`, où ces libellés sont regroupés sous un seul nom.
 
 | Indicateur | Avant | Après |
 |---|---:|---:|
@@ -279,17 +281,17 @@ Seule la colonne `delegation` change ; les 20 autres colonnes sont identiques. R
 - « Ariana Ville » et « Tunis Ville » restent distincts de « Ariana » et « Tunis », qui sont aussi des noms de gouvernorats : le suffixe « Ville » précise qu'il s'agit de la ville elle-même ;
 - les libellés dont l'équivalence n'est pas certaine (par exemple « Ennasr » et « Cité Ennasr 1 ») restent séparés.
 
-La liste complète des regroupements figure dans le script. Pour revenir en arrière, il suffit de supprimer le fichier harmonisé et d'utiliser à nouveau `grand_tunis_appartements_clean.csv`.
+La liste complète des regroupements figure dans le script. Pour revenir en arrière, il suffit d'utiliser à nouveau `data_clean_1.csv`.
 
 ## Base finale
 
 Le fichier final est :
 
 ```text
-data_post_clean/grand_tunis_appartements_clean_harmonise.csv
+estimation/data_post_clean/data_clean_2_harmonized.csv
 ```
 
-Il reprend `grand_tunis_appartements_clean.csv`, conservé, avec les libellés de délégation harmonisés. Les contrôles ci-dessous sont identiques pour les deux fichiers.
+Il reprend `data_clean_1.csv` avec les libellés de délégation harmonisés. Les contrôles ci-dessous sont identiques pour les deux fichiers.
 
 Contrôles de cette version :
 
@@ -317,27 +319,27 @@ Répartition finale :
 Les valeurs numériques finales respectent les bornes suivantes :
 
 - surface renseignée : 22 à 441 m² ;
-- prix au m² renseigné : 531,91 à 14 090,91 DT/m².
+- prix au m² renseigné : 650,00 à 14 090,91 DT/m².
 
 ## Fiche de données et intégrité
 
 La description détaillée des 21 variables de la base finale et des règles de nettoyage est disponible dans :
 
 ```text
-data_post_clean/FICHE_DONNEES.md
+estimation/data_post_clean/FICHE_DONNEES.md
 ```
 
 Empreintes SHA-256 :
 
 | Fichier | SHA-256 |
 |---|---|
-| `grand_tunis_appartements_clean_harmonise.csv` (référence) | `B5B287601891159AF05557238887EC84E7957083C9FC61502DC2F0F29DFB9CF3` |
-| `grand_tunis_appartements_clean.csv` (version avant harmonisation, conservée) | `4B269A57D3BB8EDD7B1388BBD495E617491D8396423153552063493B800724E1` |
+| `data_clean_2_harmonized.csv` (référence) | `B5B287601891159AF05557238887EC84E7957083C9FC61502DC2F0F29DFB9CF3` |
+| `data_clean_1.csv` (version avant harmonisation) | `4B269A57D3BB8EDD7B1388BBD495E617491D8396423153552063493B800724E1` |
 
 Sous PowerShell, elles peuvent être vérifiées avec :
 
 ```powershell
-Get-FileHash .\data_post_clean\grand_tunis_appartements_clean_harmonise.csv -Algorithm SHA256
+Get-FileHash .\estimation\data_post_clean\data_clean_2_harmonized.csv -Algorithm SHA256
 ```
 
 ## Reproduire le pipeline
@@ -345,29 +347,29 @@ Get-FileHash .\data_post_clean\grand_tunis_appartements_clean_harmonise.csv -Alg
 Installer d'abord les dépendances dans un environnement Python dédié :
 
 ```powershell
-python -m pip install -r .\requirements.txt
+python -m pip install -r .\estimation\requirements.txt
 ```
 
 Puis exécuter les scripts de rapprochement et de préparation dans cet ordre :
 
 ```powershell
-python .\cleaning\merge_same_source.py
-python .\cleaning\unify_cross_source.py
-python .\cleaning\enrich_missing_from_urls.py
-python .\cleaning\finalize_cleaning.py
-python .\cleaning\harmoniser_delegations.py
+python .\estimation\cleaning\merge_same_source.py
+python .\estimation\cleaning\unify_cross_source.py
+python .\estimation\cleaning\enrich_missing_from_urls.py
+python .\estimation\cleaning\finalize_cleaning.py
+python .\estimation\cleaning\harmoniser_delegations.py
 ```
 
-`finalize_cleaning.py` produit `grand_tunis_appartements_clean.csv`, sans estimer les surfaces absentes. `harmoniser_delegations.py` en dérive la version de référence `grand_tunis_appartements_clean_harmonise.csv`, sans modifier le fichier lu.
+`finalize_cleaning.py` produit `data_clean_1.csv`, sans estimer les surfaces absentes. `harmoniser_delegations.py` en dérive la version de référence `data_clean_2_harmonized.csv`, sans modifier le fichier lu.
 
 ## Utilisation recommandée
 
 Pour le clustering, les graphiques et les analyses, utiliser uniquement :
 
 ```text
-data_post_clean/grand_tunis_appartements_clean_harmonise.csv
+estimation/data_post_clean/data_clean_2_harmonized.csv
 ```
 
-Le notebook `analyse/eda.ipynb` lit ce fichier. Les fichiers précédents (`grand_tunis_appartements_clean.csv` et les bases intermédiaires) sont conservés pour la traçabilité.
+Le notebook `estimation/analyse/eda.ipynb` lit ce fichier. Les bases des étapes précédentes restent disponibles dans `estimation/data_unified/` et `estimation/data_enriched/`.
 
 Cette base contient uniquement les variables descriptives et analytiques. Les traces techniques de préparation sont conservées séparément dans les fichiers intermédiaires enrichis.
