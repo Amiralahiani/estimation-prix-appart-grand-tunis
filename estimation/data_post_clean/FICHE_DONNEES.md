@@ -8,7 +8,7 @@
 - Granularité : une annonce immobilière dédoublonnée par ligne
 - Périmètre : appartements à vendre dans Tunis, Ariana, Ben Arous et Manouba
 - Nombre de lignes : **3 180**
-- Empreinte SHA-256 du fichier de référence : `3DD4E24A0D84CED4CDCD4B184805D66CB4675ECAD4C817BE7565802BC94D1E0A`
+- Empreinte SHA-256 du fichier de référence : `B5B287601891159AF05557238887EC84E7957083C9FC61502DC2F0F29DFB9CF3`
 - Empreinte SHA-256 du fichier d'origine : `4B269A57D3BB8EDD7B1388BBD495E617491D8396423153552063493B800724E1`
 
 Pour contrôler qu'une copie est identique :
@@ -27,7 +27,7 @@ Get-FileHash .\grand_tunis_appartements_clean_harmonise.csv -Algorithm SHA256
 | Chambres manquantes | 0 |
 | Prix au m² manquant | 118 |
 | Chambres imputées conservées | 14 |
-| Libellés de délégation différents | 158 (192 avant harmonisation) |
+| Libellés de délégation différents | 154 (192 avant harmonisation) |
 
 La base finale contient uniquement les variables utiles à l'analyse. Les informations techniques créées pendant la reconsultation des URLs, le remplissage des valeurs manquantes et les contrôles de nettoyage restent dans les fichiers intermédiaires enrichis ; elles ne sont pas incluses dans ce fichier.
 
@@ -50,7 +50,7 @@ La base finale contient uniquement les variables utiles à l'analyse. Les inform
 4. Les surfaces non trouvées dans les annonces restent manquantes ; elles ne sont pas estimées à partir des autres lignes. Les dernières chambres manquantes sont complétées localement et tracées dans la préparation.
 5. Exclusion de la sortie modèle des annonces aux titres incompatibles avec un appartement, des surfaces renseignées hors 20–500 m², des prix hors 30 000–5 000 000 DT et des prix au m² renseignés hors 300–15 000 DT/m².
 6. Normalisation des gouvernorats et des localisations ; les localisations inconnues sont libellées `Non renseigné`.
-7. Regroupement des noms de délégation équivalents (`cleaning/harmoniser_delegations.py`) dans un nouveau fichier : 520 annonces renommées, 192 → 158 libellés. Seule la colonne `delegation` change. « Ariana Ville » et « Tunis Ville » restent distincts de « Ariana » et « Tunis » (noms de gouvernorats), et les équivalences incertaines ne sont pas regroupées.
+7. Regroupement des noms de délégation équivalents (`cleaning/harmoniser_delegations.py`) dans un nouveau fichier : 564 annonces renommées, 192 → 154 libellés. Seule la colonne `delegation` change. « Ariana Ville » et « Tunis Ville » restent distincts de « Ariana » et « Tunis » (noms de gouvernorats), et les équivalences incertaines ne sont pas regroupées.
 
 ## Consigne de remise
 

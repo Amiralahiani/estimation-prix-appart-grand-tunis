@@ -264,15 +264,15 @@ Les lignes qui ne passent pas ces contrôles restent disponibles dans la base en
 
 ### 11. Harmonisation des libellés de délégation
 
-L'analyse descriptive a montré qu'une même zone apparaissait sous plusieurs noms selon le site ou la collecte (« La Soukra » et « La Soukra Ville », « L Aouina » et « El Aouina », « Menzah Vii » et « El Menzah 7 »…).
+L'analyse descriptive a montré qu'une même zone apparaissait sous plusieurs noms selon le site ou la collecte (« La Soukra » et « La Soukra Ville », « L Aouina » et « El Aouina », « Menzah Vii » et « El Menzah 7 », « Nouvelle Medina » et « Medina Jedida », qui est son nom en arabe…).
 
 Le script `cleaning/harmoniser_delegations.py` lit `grand_tunis_appartements_clean.csv` **sans le modifier** et écrit une nouvelle version, `grand_tunis_appartements_clean_harmonise.csv`, où ces libellés sont regroupés sous un seul nom.
 
 | Indicateur | Avant | Après |
 |---|---:|---:|
 | Annonces | 3 180 | 3 180 |
-| Libellés de délégation différents | 192 | 158 |
-| Annonces renommées | — | 520 |
+| Libellés de délégation différents | 192 | 154 |
+| Annonces renommées | — | 564 |
 
 Seule la colonne `delegation` change ; les 20 autres colonnes sont identiques. Règles de prudence :
 
@@ -303,7 +303,7 @@ Contrôles de cette version :
 | Prix au m² manquant | 118 |
 | Localisation manquante | 0 |
 | Chambres imputées présentes dans la version finale | 14 |
-| Libellés de délégation différents | 158 (192 avant harmonisation) |
+| Libellés de délégation différents | 154 (192 avant harmonisation) |
 
 Répartition finale :
 
@@ -331,7 +331,7 @@ Empreintes SHA-256 :
 
 | Fichier | SHA-256 |
 |---|---|
-| `grand_tunis_appartements_clean_harmonise.csv` (référence) | `3DD4E24A0D84CED4CDCD4B184805D66CB4675ECAD4C817BE7565802BC94D1E0A` |
+| `grand_tunis_appartements_clean_harmonise.csv` (référence) | `B5B287601891159AF05557238887EC84E7957083C9FC61502DC2F0F29DFB9CF3` |
 | `grand_tunis_appartements_clean.csv` (version avant harmonisation, conservée) | `4B269A57D3BB8EDD7B1388BBD495E617491D8396423153552063493B800724E1` |
 
 Sous PowerShell, elles peuvent être vérifiées avec :

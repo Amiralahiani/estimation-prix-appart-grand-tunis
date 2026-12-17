@@ -47,6 +47,10 @@ GROUPES = {
     "Mhamdia": ["Mohammedia"],
     "Hammam Chott": ["Hammam Chat"],
     "Sidi El Bechir": ["Sidi El Béchir"],
+    "Medina Jedida": ["Nouvelle Medina"],
+    "Cité Ennasr 1": ["Cité Nasr I"],
+    "Cité Ennasr 2": ["Cité Nasr Ii"],
+    "La Fayette": ["Centre Ville Lafayette"],
 }
 REMPLACEMENTS = {variante: nom for nom, variantes in GROUPES.items() for variante in variantes}
 
